@@ -1,0 +1,37 @@
+/* Симулятор crash на странице demo. Подключается только этой страницей. */
+.sim{margin:26px 0 8px;padding:18px 18px 16px;border-radius:6px;background:var(--surface,#182837);color:#fff6e8;border:1px solid rgba(255,255,255,.14)}
+.sim h2{margin:0;color:#fff8ec;font-size:clamp(19px,2vw,23px);line-height:1.2}
+.sim-note{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#f0e2d3;max-width:64ch}
+.sim-stage{position:relative;margin:14px 0 0;border-radius:5px;background:#0e1a25;overflow:hidden;padding:10px}
+#sim-canvas{display:block;width:100%;height:auto;max-height:260px}
+.sim-mult{position:absolute;left:14px;top:12px;font:700 clamp(26px,5vw,40px)/1 Georgia,'Times New Roman',serif;color:var(--accent,#ffaaa1);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sim-mult.crashed{color:#ff8f7f}
+.sim-status{margin:8px 2px 0;font-size:13.5px;line-height:1.4;color:#f0e2d3;min-height:2.7em}
+.sim-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.sim-balance{font-size:13px;color:#e6d8c9;margin-right:auto;white-space:nowrap}
+.sim-balance strong{display:block;font:700 18px/1.2 Georgia,serif;color:#fff8ec;font-variant-numeric:tabular-nums}
+.sim-bets{display:flex;gap:6px}
+.sim-bets button{min-width:52px;min-height:44px;padding:0 12px;border-radius:5px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff8ec;font-size:14px;font-weight:650;cursor:pointer}
+.sim-bets button[aria-pressed="true"]{background:var(--accent,#ffaaa1);border-color:transparent;color:#21231c}
+.sim-bets button:disabled,.sim-go:disabled,.sim-cash:disabled{opacity:.5;cursor:not-allowed}
+.sim .sim-go{margin:0;min-height:46px}
+.sim .sim-cash{margin:0;min-height:46px;padding:10px 22px;border-radius:5px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff8ec;font-weight:650;font-size:14px;cursor:pointer}
+.sim .sim-cash:not(:disabled):hover{background:rgba(255,255,255,.14)}
+.sim-history{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;min-height:26px}
+.sim-history li{font-size:12.5px;font-variant-numeric:tabular-nums;padding:4px 9px;border-radius:20px;background:rgba(255,255,255,.1);color:#f4e7d9}
+.sim-history li.win{background:rgba(126,200,160,.24);color:#d9f7e7}
+.sim-history li.loss{background:rgba(255,143,127,.22);color:#ffe4de}
+.sim-disclaimer{margin:10px 0 0;font-size:12px;color:#d9cbbc}
+@media(max-width:760px){
+  .sim{padding:15px 14px}
+  .sim-stage{padding:8px}
+  #sim-canvas{max-height:180px}
+  .sim-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sim-balance{grid-column:1/-1;margin-right:0}
+  .sim-bets{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}
+  .sim .sim-go{grid-column:1;width:100%;justify-content:center}
+  .sim .sim-cash{grid-column:2;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .sim-bets button{transition:none}
+}

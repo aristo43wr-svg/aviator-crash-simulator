@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aviator crash simulator — tutorial demo</title>
+  <meta name="description" content="Simulador educacional da curva de multiplicador do Aviator: créditos fictícios, sem depósito, sem saque, sem rede. Não é o cliente oficial do provedor.">
+  <link rel="stylesheet" href="sim.css">
+  <style>
+    body{margin:0;background:#10171f;color:#fff6e8;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+    .page{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+    h1{font-size:26px;line-height:1.25;margin:6px 0 10px}
+    .note{font-size:14px;color:#f0e2d3;max-width:64ch}
+    .wrap{margin-top:20px}
+    footer{margin-top:28px;font-size:13px;color:#d9cbbc}
+    a{color:#ffaaa1}
+  </style>
+</head>
+<body>
+<div class="page">
+  <h1>Aviator crash simulator</h1>
+  <p class="note">Simulador educacional da curva de multiplicador: aposte, acompanhe a subida e saque antes do crash, tudo com <strong>créditos fictícios</strong>. Sem depósito, sem saque, sem valor monetário e sem rede. Resultado aleatório — não prevê o jogo real.</p>
+  <div class="wrap">
+
+    <section class="sim" id="simulador" aria-labelledby="sim-titulo">
+      <h2 id="sim-titulo">Simulador da curva (créditos fictícios)</h2>
+      <p class="sim-note">Treino da mecânica: mostra como o multiplicador sobe e como o saque fecha a rodada. Não é o cliente oficial do provedor e os números não valem como previsão.</p>
+      <div class="sim-stage">
+        <canvas id="sim-canvas" width="640" height="300" role="img" aria-label="Curva do multiplicador subindo"></canvas>
+        <output id="sim-mult" class="sim-mult" aria-live="polite">1.00×</output>
+        <p id="sim-status" class="sim-status" aria-live="polite">Escolha uma aposta e decole.</p>
+      </div>
+      <div class="sim-controls">
+        <div class="sim-balance">Saldo fictício <strong id="sim-balance">1.000</strong></div>
+        <div class="sim-bets" role="group" aria-label="Valor da aposta">
+          <button type="button" data-bet="10">10</button>
+          <button type="button" data-bet="25">25</button>
+          <button type="button" data-bet="50">50</button>
+        </div>
+        <button type="button" id="sim-start" class="primary sim-go">Apostar e decolar</button>
+        <button type="button" id="sim-cash" class="sim-cash" disabled>Sacar</button>
+      </div>
+      <ol id="sim-history" class="sim-history" aria-label="Últimos resultados"></ol>
+      <p class="sim-disclaimer">Simulação educacional com créditos fictícios: resultado aleatório e sem valor monetário. 18+.</p>
+    </section>
+
+  </div>
+  <footer>
+    <p>Código de uso livre (MIT). Veja o guia completo com o simulador em produção: <a href="https://guiaaviator.top/aviator/demo/?utm_source=github&utm_medium=readme">Aviator demo — Radar do Avião</a>.</p>
+  </footer>
+</div>
+<script src="sim.js"></script>
+</body>
+</html>
